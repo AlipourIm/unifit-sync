@@ -1,6 +1,6 @@
 This job reads the current UniFit plan. It writes the exercises and sets into SparkyFitness. It sends a strength workout to the Garmin watch and schedules the next session.
 
-The plan comes from the Hochschulsport member app. The job calls the same plan pages the app uses. It runs again every few hours, so a later change in the plan replaces the sets.
+The plan comes from the Hochschulsport member app. The job calls the same plan pages the app uses. It runs again every Monday, so a later change in the plan replaces the sets.
 
 ## Login
 
@@ -22,10 +22,10 @@ python3 sync.py
 
 A status file is written under `~/health/unifit-sync/status.json`, or to `UNIFIT_STATUS`. The status file has no password.
 
-On this homelab the job runs on funbox every six hours. The database stays on the Pi. The login file on funbox is `/home/ialipour/.config/unifit/login.env`.
+On this homelab the job runs on funbox every Monday at 07:15 Europe/Berlin. The server clock is UTC, so summer runs at 08:15. The database stays on the Pi. The login file on funbox is `/home/ialipour/.config/unifit/login.env`.
 
 ```
-15 */6 * * * flock -n /home/ialipour/health/unifit-sync/sync.lock /home/ialipour/health/unifit-sync/venv/bin/python /home/ialipour/health/unifit-sync/sync.py >> /home/ialipour/health/unifit-sync/sync.log 2>&1
+15 6 * * 1 flock -n /home/ialipour/health/unifit-sync/sync.lock /home/ialipour/health/unifit-sync/venv/bin/python /home/ialipour/health/unifit-sync/sync.py >> /home/ialipour/health/unifit-sync/sync.log 2>&1
 ```
 
 ## What the watch shows

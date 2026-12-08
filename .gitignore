@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+login.env
+*.env
+status.json
+sync.log
+sync.lock
